@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EYLDI 2025 · Leaders Strengthen Leaders</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #1a8a7a;
+    --teal-dark: #0f5e50;
+    --teal-mid: #5dcaa5;
+    --teal-light: #e1f5ee;
+    --purple: #7c5cbf;
+    --purple-light: #eeedfe;
+    --coral: #e06b47;
+    --coral-light: #faece7;
+    --gold: #c4862a;
+    --gold-light: #faeeda;
+    --pink: #993356;
+    --pink-light: #fbeaf0;
+    --charcoal: #2a2a28;
+    --warm-white: #faf8f4;
+    --surface: #ffffff;
+    --muted: #6b6960;
+    --border: rgba(42,42,40,0.1);
+    --border-med: rgba(42,42,40,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ═══════════════════════════════
+     STICKY NAV
+  ═══════════════════════════════ */
+  .nav {
+    background: var(--teal);
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    height: 56px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 17px;
+    font-style: italic;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  .nav-brand span { font-style: normal; font-size: 12px; opacity: 0.7; margin-left: 8px; font-weight: 300; }
+  .nav-links {
+    display: flex;
+    gap: 2px;
+  }
+  .nav-link {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.4px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .nav-link:hover { background: rgba(255,255,255,0.15); color: white; }
+  .nav-link.active { background: rgba(255,255,255,0.2); color: white; }
+
+  /* ═══════════════════════════════
+     HERO
+  ═══════════════════════════════ */
+  .hero {
+    background: var(--teal);
+    padding: 60px 48px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.035);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 860px; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    color: var(--teal-mid);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 48px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+  .hero-title em { font-style: italic; color: var(--teal-mid); }
+  .hero-sub {
+    color: rgba(255,255,255,0.78);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 16px 22px;
+    backdrop-filter: blur(4px);
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: white;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  /* ═══════════════════════════════
+     SECTION TABS
+  ═══════════════════════════════ */
+  .section-tabs {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 56px;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .section-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none;
+    background: none;
+    padding: 16px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2.5px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.2px;
+  }
+  .tab-btn:hover { color: var(--teal); }
+  .tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+  .tab-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ═══════════════════════════════
+     MAIN LAYOUT
+  ═══════════════════════════════ */
+  .main { max-width: 960px; margin: 0 auto; }
+
+  .panel { display: none; padding: 40px 48px 60px; }
+  .panel.active { display: block; }
+
+  .section-intro {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    max-width: 680px;
+  }
+
+  /* ═══════════════════════════════
+     COMPETENCY WEB
+  ═══════════════════════════════ */
+  .comp-layout { display: grid; grid-template-columns: 340px 1fr; gap: 32px; align-items: start; }
+
+  .web-header { text-align: center; margin-bottom: 20px; }
+  .web-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 6px;
+    color: var(--charcoal);
+  }
+  .web-header p { font-size: 13px; color: var(--muted); }
+
+  .hex-grid { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .hex-row { display: flex; gap: 8px; align-items: center; justify-content: center; }
+
+  .hex-card { position: relative; cursor: pointer; }
+  .hex-body {
+    width: 120px; height: 104px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    text-align: center;
+    transition: all 0.25s ease;
+    border: 1.5px solid transparent;
+  }
+  .hex-card:hover .hex-body,
+  .hex-card.active .hex-body {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.14);
+  }
+  .hex-abbr {
+    font-size: 24px;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 5px;
+    line-height: 1;
+  }
+  .hex-name { font-size: 11px; font-weight: 500; letter-spacing: 0.2px; line-height: 1.35; }
+
+  .hex-go .hex-body  { background: var(--teal-light);  border-color: var(--teal-mid); }
+  .hex-go .hex-abbr  { color: var(--teal); }
+  .hex-go .hex-name  { color: var(--teal); }
+  .hex-uo .hex-body  { background: var(--purple-light); border-color: #afa9ec; }
+  .hex-uo .hex-abbr  { color: var(--purple); }
+  .hex-uo .hex-name  { color: var(--purple); }
+  .hex-br .hex-body  { background: var(--coral-light);  border-color: #f0997b; }
+  .hex-br .hex-abbr  { color: var(--coral); }
+  .hex-br .hex-name  { color: var(--coral); }
+  .hex-hi .hex-body  { background: var(--pink-light);   border-color: #ed93b1; }
+  .hex-hi .hex-abbr  { color: var(--pink); }
+  .hex-hi .hex-name  { color: var(--pink); }
+  .hex-eo .hex-body  { background: var(--gold-light);   border-color: #ef9f27; }
+  .hex-eo .hex-abbr  { color: var(--gold); }
+  .hex-eo .hex-name  { color: var(--gold); }
+
+  .hex-tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--charcoal);
+    color: white;
+    font-size: 11px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 50;
+  }
+  .hex-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translateX(-50%);
+    border: 4px solid transparent;
+    border-top-color: var(--charcoal);
+  }
+  .hex-card:hover .hex-tooltip { opacity: 1; }
+
+  .comp-detail-wrap {
+    position: sticky;
+    top: 112px;
+  }
+  .comp-detail-panel {
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 0.3s;
+    min-height: 280px;
+  }
+  .comp-detail-panel.go { background: var(--teal-light);  border: 1px solid var(--teal-mid); }
+  .comp-detail-panel.uo { background: var(--purple-light); border: 1px solid #afa9ec; }
+  .comp-detail-panel.br { background: var(--coral-light);  border: 1px solid #f0997b; }
+  .comp-detail-panel.hi { background: var(--pink-light);   border: 1px solid #ed93b1; }
+  .comp-detail-panel.eo { background: var(--gold-light);   border: 1px solid #ef9f27; }
+  .comp-detail-panel.default { background: #f5f3ef; border: 1px dashed var(--border-med); }
+
+  .detail-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+  .detail-badge {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 20px;
+    flex-shrink: 0;
+    color: white;
+  }
+  .go .detail-badge  { background: var(--teal); }
+  .uo .detail-badge  { background: var(--purple); }
+  .br .detail-badge  { background: var(--coral); }
+  .hi .detail-badge  { background: var(--pink); }
+  .eo .detail-badge  { background: var(--gold); }
+
+  .detail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .detail-def { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .behaviors-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 16px 0 10px;
+  }
+  .behavior-item {
+    display: flex; gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .behavior-num {
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .detail-quote {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.65);
+    border-radius: 10px;
+    border-left: 3px solid;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--charcoal);
+  }
+  .go .detail-quote { border-color: var(--teal); }
+  .uo .detail-quote { border-color: var(--purple); }
+  .br .detail-quote { border-color: var(--coral); }
+  .hi .detail-quote { border-color: var(--pink); }
+  .eo .detail-quote { border-color: var(--gold); }
+
+  .effectiveness-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 14px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: white;
+  }
+  .tag-foundation    { background: var(--teal); }
+  .tag-relational    { background: var(--purple); }
+  .tag-transformative{ background: var(--gold); }
+
+  .default-prompt {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .default-prompt strong { color: var(--charcoal); display: block; font-size: 17px; margin-bottom: 6px; }
+  .default-prompt .arrow-hint {
+    margin-top: 16px;
+    font-size: 12px;
+    opacity: 0.6;
+  }
+
+  /* ═══════════════════════════════
+     IDENTITY
+  ═══════════════════════════════ */
+  .identity-callout {
+    background: var(--teal);
+    color: white;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+  }
+  .identity-callout h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .identity-callout p { font-size: 15px; line-height: 1.75; opacity: 0.9; }
+
+  .identity-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .identity-card {
+    border-radius: 12px;
+    padding: 20px;
+    border: 0.5px solid var(--border);
+    background: white;
+    border-top: 4px solid;
+  }
+  .identity-card h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--charcoal);
+    line-height: 1.4;
+  }
+  .identity-card p { font-size: 13px; line-height: 1.65; color: var(--muted); }
+  .identity-card blockquote {
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--warm-white);
+    border-radius: 8px;
+    line-height: 1.65;
+    color: var(--charcoal);
+  }
+
+  /* ═══════════════════════════════
+     CHALLENGES
+  ═══════════════════════════════ */
+  .challenge-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+  .challenge-card {
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: 1px solid transparent;
+    position: relative;
+  }
+  .challenge-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .challenge-card.open { box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+  .ch-icon { font-size: 26px; margin-bottom: 10px; display: block; }
+  .ch-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; line-height: 1.35; }
+  .ch-desc { font-size: 12px; line-height: 1.6; }
+  .ch-expand {
+    font-size: 11px;
+    opacity: 0.65;
+    margin-top: 10px;
+    display: inline-block;
+    border-bottom: 1px solid currentColor;
+    cursor: pointer;
+  }
+  .ch-detail {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    font-size: 12px;
+    line-height: 1.7;
+    grid-column: 1 / -1;
+  }
+  .challenge-card.open .ch-detail { display: block; }
+  .challenge-card.open .ch-expand { display: none; }
+
+  .c-role        { background: var(--purple-light); color: #534ab7; border-color: #afa9ec; }
+  .c-emotional   { background: var(--coral-light);  color: #993c1d; border-color: #f0997b; }
+  .c-communication{ background: var(--pink-light);  color: #72243e; border-color: #ed93b1; }
+  .c-performance { background: var(--gold-light);   color: #854f0b; border-color: #ef9f27; }
+  .c-identity    { background: var(--teal-light);   color: #0f6e56; border-color: var(--teal-mid); }
+  .c-systemic    { background: #f1efe8;              color: #5f5e5a; border-color: #b4b2a9; }
+
+  .big-quote {
+    background: var(--warm-white);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  .big-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.75;
+    color: var(--charcoal);
+  }
+  .big-quote cite { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; font-style: normal; }
+
+  /* ═══════════════════════════════
+     WHAT HELPS
+  ═══════════════════════════════ */
+  .improve-list { display: flex; flex-direction: column; gap: 12px; }
+  .improve-item {
+    display: flex;
+    gap: 18px;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: white;
+    border: 0.5px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    align-items: flex-start;
+  }
+  .improve-item:hover { background: var(--teal-light); border-color: var(--teal-mid); }
+  .improve-item.open  { background: var(--teal-light); border-color: var(--teal-mid); }
+  .improve-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--teal);
+    min-width: 36px;
+    flex-shrink: 0;
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .improve-content h4 { font-size: 15px; font-weight: 500; margin-bottom: 5px; line-height: 1.4; }
+  .improve-content p  { font-size: 13px; line-height: 1.65; color: var(--muted); }
+  .imp-detail {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--charcoal);
+  }
+  .improve-item.open .imp-detail { display: block; }
+
+  /* ═══════════════════════════════
+     HOPE / THE FINDING
+  ═══════════════════════════════ */
+  .hope-hero {
+    background: var(--teal);
+    border-radius: 16px;
+    padding: 40px 40px;
+    color: white;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+  .hope-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 14px;
+    line-height: 1.35;
+  }
+  .hope-hero p { font-size: 16px; opacity: 0.88; line-height: 1.75; max-width: 560px; margin: 0 auto; }
+
+  .hope-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+  .hope-pillar {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 0.5px solid var(--border);
+  }
+  .hope-pillar h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--teal);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hope-pillar p { font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+  .implications-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin: 28px 0 16px;
+    color: var(--charcoal);
+  }
+  .impl-bar { display: flex; flex-direction: column; gap: 10px; }
+  .impl-row {
+    display: flex;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: white;
+    border: 0.5px solid var(--border);
+    align-items: flex-start;
+  }
+  .impl-audience {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    background: var(--teal);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  .impl-audience.sys { background: var(--purple); }
+  .impl-text { font-size: 13px; line-height: 1.6; color: var(--charcoal); }
+
+  /* ═══════════════════════════════
+     REFLECT
+  ═══════════════════════════════ */
+  .reflect-intro {
+    background: var(--purple-light);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border: 1px solid #afa9ec;
+  }
+  .reflect-intro p { font-size: 14px; line-height: 1.75; color: #3c3489; }
+
+  .reflect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .reflect-card {
+    border-radius: 12px;
+    padding: 22px;
+    border: 0.5px solid var(--border);
+    background: white;
+  }
+  .reflect-card h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    color: var(--charcoal);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .reflect-q {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-left: 14px;
+    border-left: 3px solid var(--teal-mid);
+  }
+  .reflect-q:last-child { margin-bottom: 0; }
+
+  /* ═══════════════════════════════
+     FOOTER
+  ═══════════════════════════════ */
+  .footer {
+    padding: 24px 48px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    border-top: 1px solid var(--border);
+    line-height: 1.6;
+    background: white;
+    margin-top: 20px;
+  }
+
+  /* ═══════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════ */
+  @media (max-width: 780px) {
+    .hero { padding: 40px 24px 52px; }
+    .hero-title { font-size: 34px; }
+    .panel { padding: 28px 24px 48px; }
+    .comp-layout { grid-template-columns: 1fr; }
+    .comp-detail-wrap { position: static; }
+    .identity-cards { grid-template-columns: 1fr; }
+    .challenge-grid { grid-template-columns: 1fr 1fr; }
+    .hope-pillars { grid-template-columns: 1fr; }
+    .reflect-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 540px) {
+    .challenge-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-brand">EYLDI <span>Early Years Leadership Diversity Initiative · 2025</span></span>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showSection('competencies')">Competencies</button>
+    <button class="nav-link" onclick="showSection('identity')">Identity</button>
+    <button class="nav-link" onclick="showSection('challenges')">Challenges</button>
+    <button class="nav-link" onclick="showSection('strengthens')">What Helps</button>
+    <button class="nav-link" onclick="showSection('hope')">The Finding</button>
+    <button class="nav-link" onclick="showSection('reflect')">Reflect</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">EYLDI Research · 2025</div>
+    <h1 class="hero-title">Leaders Strengthen <em>Leaders</em></h1>
+    <p class="hero-sub">A powerful, underutilized asset already exists in early childhood education: the leaders themselves. Explore what effective leader development looks like — and what makes it transformative.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">17</div>
+        <div class="hero-stat-label">Leader-Developers interviewed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">Core competencies identified</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">7</div>
+        <div class="hero-stat-label">U.S. states represented</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Female participants</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div class="section-tabs">
+  <button class="tab-btn active" onclick="showSection('competencies')">
+    <span class="tab-dot" style="background:var(--teal)"></span>Competencies
+  </button>
+  <button class="tab-btn" onclick="showSection('identity')">
+    <span class="tab-dot" style="background:var(--purple)"></span>Identity
+  </button>
+  <button class="tab-btn" onclick="showSection('challenges')">
+    <span class="tab-dot" style="background:var(--coral)"></span>Challenges
+  </button>
+  <button class="tab-btn" onclick="showSection('strengthens')">
+    <span class="tab-dot" style="background:var(--teal)"></span>What Helps
+  </button>
+  <button class="tab-btn" onclick="showSection('hope')">
+    <span class="tab-dot" style="background:var(--gold)"></span>The Finding
+  </button>
+  <button class="tab-btn" onclick="showSection('reflect')">
+    <span class="tab-dot" style="background:var(--purple)"></span>Reflect
+  </button>
+</div>
+
+<div class="main">
+
+  <!-- ══════════════════════════
+       PANEL: COMPETENCIES
+  ══════════════════════════ -->
+  <div id="panel-competencies" class="panel active">
+    <p class="section-intro">Five competencies predict effective leader development — and none of them require seniority or positional power. Click any competency to reveal what it means, how it develops, and what it sounds like in practice.</p>
+
+    <div class="comp-layout">
+      <!-- Left: hex web -->
+      <div>
+        <div class="web-header">
+          <h2>The Five Competencies</h2>
+          <p>Click each to explore</p>
+        </div>
+        <div class="hex-grid">
+          <div class="hex-row">
+            <div class="hex-card hex-go" onclick="showComp('go')">
+              <div class="hex-tooltip">Universal foundation — shown by all leaders</div>
+              <div class="hex-body">
+                <div class="hex-abbr">GO</div>
+                <div class="hex-name">Guiding Others</div>
+              </div>
+            </div>
+          </div>
+          <div class="hex-row">
+            <div class="hex-card hex-uo" onclick="showComp('uo')">
+              <div class="hex-tooltip">Relational cluster — drives trust</div>
+              <div class="hex-body">
+                <div class="hex-abbr">UO</div>
+                <div class="hex-name">Understanding Others</div>
+              </div>
+            </div>
+            <div class="hex-card hex-br" onclick="showComp('br')">
+              <div class="hex-tooltip">Relational cluster — drives trust</div>
+              <div class="hex-body">
+                <div class="hex-abbr">BR</div>
+                <div class="hex-name">Building Relationships</div>
+              </div>
+            </div>
+            <div class="hex-card hex-hi" onclick="showComp('hi')">
+              <div class="hex-tooltip">Relational cluster — drives trust</div>
+              <div class="hex-body">
+                <div class="hex-abbr">HI</div>
+                <div class="hex-name">Honoring Identities</div>
+              </div>
+            </div>
+          </div>
+          <div class="hex-row">
+            <div class="hex-card hex-eo" onclick="showComp('eo')">
+              <div class="hex-tooltip">Most predictive of impact — rarest skill</div>
+              <div class="hex-body">
+                <div class="hex-abbr">EO</div>
+                <div class="hex-name">Enabling Others</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cluster legend -->
+        <div style="margin-top:24px;padding:16px;background:white;border-radius:12px;border:0.5px solid var(--border);">
+          <div style="font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">How they work together</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--charcoal);">
+              <span style="width:28px;height:28px;background:var(--teal);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:10px;flex-shrink:0;">GO</span>
+              <span><strong>Foundation</strong> — nearly universal among Leader-Developers; the baseline of development work</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--charcoal);">
+              <span style="display:flex;gap:4px;">
+                <span style="width:22px;height:22px;background:var(--purple);border-radius:5px;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:9px;flex-shrink:0;">UO</span>
+                <span style="width:22px;height:22px;background:var(--coral);border-radius:5px;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:9px;flex-shrink:0;">BR</span>
+                <span style="width:22px;height:22px;background:var(--pink);border-radius:5px;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:9px;flex-shrink:0;">HI</span>
+              </span>
+              <span><strong>Relational cluster</strong> — together, these build trust and amplify impact</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--charcoal);">
+              <span style="width:28px;height:28px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:10px;flex-shrink:0;">EO</span>
+              <span><strong>Transformative</strong> — least common, most predictive of strong outcomes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: detail panel -->
+      <div class="comp-detail-wrap">
+        <div id="comp-detail" class="comp-detail-panel default">
+          <div class="default-prompt">
+            <strong>Select a competency</strong>
+            Click any of the five tiles to explore its definition, levels of mastery, and voices from the field.
+            <div class="arrow-hint">← Start with GO — the universal foundation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       PANEL: IDENTITY
+  ══════════════════════════ -->
+  <div id="panel-identity" class="panel">
+    <p class="section-intro">Identity surfaced as a defining factor in nearly every developmental relationship. The research finding challenged initial hypotheses — and offers something more nuanced and actionable than a simple "match identities" prescription.</p>
+
+    <div class="identity-callout">
+      <h3>The key finding on identity</h3>
+      <p>Effectiveness was <em>not</em> linked to whether Leader-Developers and Leader-Learners shared the same racial or other identity. What mattered was whether and how identity was acknowledged, named, and honored. Leaders who named identity dynamics — rather than avoiding them — built stronger trust and more transformative development relationships.</p>
+    </div>
+
+    <div class="identity-cards">
+      <div class="identity-card" style="border-top-color:var(--teal)">
+        <h4>Identity is always present — even when unspoken</h4>
+        <p>Race, ethnicity, gender, age, and socioeconomic background all surfaced in development stories. Leaders who actively recognized these dynamics were more effective — regardless of whether identities were shared.</p>
+        <blockquote>"Both of us are women of color and things did not feel safe. I wanted to create safety between us." — Leader-Developer, describing pandemic-era support for a colleague</blockquote>
+      </div>
+      <div class="identity-card" style="border-top-color:var(--purple)">
+        <h4>Shared identity doesn't guarantee effectiveness</h4>
+        <p>Contrary to initial hypotheses, matching race or ethnicity did not predict better development outcomes. The quality of identity acknowledgment and the relational competencies the Leader-Developer brought mattered far more than shared background.</p>
+      </div>
+      <div class="identity-card" style="border-top-color:var(--coral)">
+        <h4>Cross-identity relationships require intentionality</h4>
+        <p>When gender, race, or age differed between Leader-Developer and Leader-Learner, communication and feedback could be shaped by bias and perception. The most effective leaders named this openly and worked to create safety despite difference.</p>
+        <blockquote>"I had conversations that her being biracial could help her have more influence than I do." — Leader-Developer, reframing identity as a strength for the learner</blockquote>
+      </div>
+      <div class="identity-card" style="border-top-color:var(--pink)">
+        <h4>Sponsoring across identity lines strengthens the pipeline</h4>
+        <p>Several Leader-Developers were deeply intentional about creating opportunities for leaders from marginalized backgrounds — especially when their own development once depended on someone doing the same for them. "Paying it forward" was a recurring theme.</p>
+        <blockquote>"As a Black woman leading an organization, I am always going to look for opportunities for other young Black women to be in similar roles as me." — Participant</blockquote>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       PANEL: CHALLENGES
+  ══════════════════════════ -->
+  <div id="panel-challenges" class="panel">
+    <p class="section-intro">Every leader in this study faced challenges. The most frequent and deeply felt barriers were relational — not structural. Having the right skills and competencies made a meaningful difference in navigating them. Click any challenge to explore what it looks like in practice.</p>
+
+    <div class="challenge-grid">
+      <div class="challenge-card c-role" onclick="toggleChallenge(this)">
+        <span class="ch-icon">⚖️</span>
+        <div class="ch-title">Role ambiguity</div>
+        <div class="ch-desc">Uncertainty about how directive to be — when to coach vs. when to guide directly.</div>
+        <div class="ch-expand">+ Read more</div>
+        <div class="ch-detail">Leader-Developers often struggled to find the right balance between directing and facilitating. When to give advice and when to ask questions? When to step in and when to trust the process? Without clarity on what the development role actually entails, many leaders defaulted to telling — missing opportunities to enable deeper, more lasting growth in their Leader-Learners.</div>
+      </div>
+      <div class="challenge-card c-emotional" onclick="toggleChallenge(this)">
+        <span class="ch-icon">💬</span>
+        <div class="ch-title">Emotional &amp; interpersonal strain</div>
+        <div class="ch-desc">The hidden emotional labor of sustaining trust across tension and misalignment.</div>
+        <div class="ch-expand">+ Read more</div>
+        <div class="ch-detail">Developing others is deeply personal, relational work. Managing misaligned expectations, repairing damaged trust, maintaining investment when relationships hit friction — these were among the most demanding aspects of the work. This emotional labor was largely invisible, unsupported, and rarely acknowledged as part of the role.</div>
+      </div>
+      <div class="challenge-card c-communication" onclick="toggleChallenge(this)">
+        <span class="ch-icon">🗣️</span>
+        <div class="ch-title">Communication shaped by bias</div>
+        <div class="ch-desc">Gender, age, and role difference affected how feedback was given and received.</div>
+        <div class="ch-expand">+ Read more</div>
+        <div class="ch-detail">Differences in identity between Leader-Developer and Leader-Learner — particularly gender and age — shaped how feedback and authority were received. The same message could land very differently depending on who was saying it and to whom. Effective leaders developed awareness of these dynamics and adapted rather than ignoring them.</div>
+      </div>
+      <div class="challenge-card c-performance" onclick="toggleChallenge(this)">
+        <span class="ch-icon">📋</span>
+        <div class="ch-title">Accountability alongside development</div>
+        <div class="ch-desc">Tension when evaluation and growth inhabit the same relationship.</div>
+        <div class="ch-expand">+ Read more</div>
+        <div class="ch-detail">Many Leader-Developers also carried supervisory responsibility for their Leader-Learners. Managing performance expectations while nurturing development created real tension — especially when performance issues arose. Holding both accountability and growth in the same relationship simultaneously required significant skill and emotional intelligence that most had not been trained for.</div>
+      </div>
+      <div class="challenge-card c-identity" onclick="toggleChallenge(this)">
+        <span class="ch-icon">🌿</span>
+        <div class="ch-title">Identity dynamics in the relationship</div>
+        <div class="ch-desc">Race, gender, and background shaping trust, openness, and communication.</div>
+        <div class="ch-expand">+ Read more</div>
+        <div class="ch-detail">Identity differences — across race, gender, socioeconomic background, and age — were ever-present in development relationships and required intentional navigation. Leaders who ignored these dynamics often found their relationships less effective. Those who named and honored them consistently built deeper trust and produced more transformative outcomes.</div>
+      </div>
+      <div class="challenge-card c-systemic" onclick="toggleChallenge(this)">
+        <span class="ch-icon">🏛️</span>
+        <div class="ch-title">Systemic &amp; structural constraints</div>
+        <div class="ch-desc">Workload, resource limits, and the near-total absence of institutional support.</div>
+        <div class="ch-expand">+ Read more</div>
+        <div class="ch-detail">Leader-Developers often did this work on top of full workloads, with no dedicated time, resources, or infrastructure. The ECE sector lacks intentional systems for leader development — meaning this vital work happens informally, fueled by personal motivation alone. Despite these conditions, the most effective leaders still found ways to develop others — pointing to just how powerful the individual competencies truly are.</div>
+      </div>
+    </div>
+
+    <div class="big-quote">
+      <blockquote>"Effective leader development depends less on eliminating challenges and more on building leaders' capacity to navigate identity and relational complexity with confidence and care."</blockquote>
+      <cite>— EYLDI 2025 Research</cite>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       PANEL: WHAT HELPS
+  ══════════════════════════ -->
+  <div id="panel-strengthens" class="panel">
+    <p class="section-intro">Developmental relationships don't become more effective by accident. These are the conditions, practices, and orientations that consistently improved leader development outcomes in this study. Click each to go deeper.</p>
+
+    <div class="improve-list">
+      <div class="improve-item" onclick="toggleImprove(this)">
+        <div class="improve-num">1</div>
+        <div class="improve-content">
+          <h4>A strong relational foundation — trust built deliberately</h4>
+          <p>The most effective Leader-Developers invested in knowing their Leader-Learner as a whole person, not just a professional to develop.</p>
+          <div class="imp-detail">Trust wasn't assumed — it was built through consistent investment, genuine curiosity, and care that went beyond the professional. Leaders who understood their Leader-Learner's motivations, fears, context, and dreams were far more effective at developing them. This relational foundation made it safe to give and receive honest feedback, take risks, and navigate challenges together rather than around each other.</div>
+        </div>
+      </div>
+      <div class="improve-item" onclick="toggleImprove(this)">
+        <div class="improve-num">2</div>
+        <div class="improve-content">
+          <h4>Naming and honoring identity proactively</h4>
+          <p>Explicitly acknowledging race, gender, and background — rather than adopting a "colorblind" approach — strengthened outcomes.</p>
+          <div class="imp-detail">When Leader-Developers named identity dynamics openly — "we are both women of color, and that shapes our experience here" — Leader-Learners felt seen and safe. This created conditions for deeper honesty and risk-taking. Avoidance of identity topics had the opposite effect: it constrained trust, limited openness, and left important relational dynamics unaddressed beneath the surface.</div>
+        </div>
+      </div>
+      <div class="improve-item" onclick="toggleImprove(this)">
+        <div class="improve-num">3</div>
+        <div class="improve-content">
+          <h4>Shifting from guiding to enabling — adopting a coaching mindset</h4>
+          <p>The most transformative leaders moved from telling and teaching toward asking questions and creating conditions for self-discovery.</p>
+          <div class="imp-detail">Enabling Others — the most predictive competency — required setting aside ego and directing energy toward the Leader-Learner's own growth and goals. Leaders who asked open questions, created stretch opportunities, and trusted their Leader-Learners to own their development saw the strongest outcomes. This shift from "teacher" to "coach" is not intuitive — it takes intentionality and practice, and it's the biggest opportunity for growth most leaders have.</div>
+        </div>
+      </div>
+      <div class="improve-item" onclick="toggleImprove(this)">
+        <div class="improve-num">4</div>
+        <div class="improve-content">
+          <h4>Using social capital — opening doors deliberately</h4>
+          <p>Effective leaders used their own networks and influence to create visibility, access, and opportunity for those they were developing.</p>
+          <div class="imp-detail">Sponsorship — actively advocating for and creating opportunities for Leader-Learners — was one of the most powerful forms of development. This is distinct from mentoring. Where mentoring offers advice, sponsorship offers access. Effective leaders brought their Leader-Learners into rooms, made introductions, and used their own reputational capital to open doors that might otherwise remain firmly closed — especially for leaders from marginalized backgrounds.</div>
+        </div>
+      </div>
+      <div class="improve-item" onclick="toggleImprove(this)">
+        <div class="improve-num">5</div>
+        <div class="improve-content">
+          <h4>The Leader-Developer's own developmental relationships</h4>
+          <p>Leaders who had strong development support for themselves were better able to sustain and improve their work developing others.</p>
+          <div class="imp-detail">Having their own mentors, coaches, peer supporters, and "developmental networks" gave Leader-Developers both practical skills and the emotional sustenance to keep doing this work under pressure. This finding points to an important systems insight: investing in the development of Leader-Developers — not just Leader-Learners — has multiplying effects throughout the sector. You cannot pour from an empty cup.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       PANEL: THE FINDING
+  ══════════════════════════ -->
+  <div id="panel-hope" class="panel">
+    <div class="hope-hero">
+      <h2>The most important finding isn't a gap.<br>It's a strength.</h2>
+      <p>Despite lacking formal infrastructure, compensation, or institutional support for this work — ECE leaders are already doing it. And early signs show it's working. This is one of the sector's most underutilized and underappreciated assets.</p>
+    </div>
+
+    <div class="big-quote">
+      <blockquote>"Developing better leaders isn't a side project or a luxury; it's the work that makes all the other work possible."</blockquote>
+      <cite>— Pomerantz, 2025</cite>
+    </div>
+
+    <div class="hope-pillars">
+      <div class="hope-pillar">
+        <h4>Anyone can do this</h4>
+        <p>Positional power and years of experience do not predict effectiveness. Relational competencies do — and they can be learned at any stage of a career.</p>
+      </div>
+      <div class="hope-pillar">
+        <h4>It's already happening</h4>
+        <p>Leaders at all levels are already informally developing others — often without recognition, resources, compensation, or support.</p>
+      </div>
+      <div class="hope-pillar">
+        <h4>Identity-conscious practice grows the pipeline</h4>
+        <p>When done well, development that honors identity can strengthen pathways for leaders from communities historically underrepresented in ECE leadership.</p>
+      </div>
+      <div class="hope-pillar">
+        <h4>Competencies can be strengthened</h4>
+        <p>The three relational competencies — UO, HI, and BR — are particularly learnable and show the most consistent improvement in outcomes when developed.</p>
+      </div>
+    </div>
+
+    <h3 class="implications-header">What this means in practice</h3>
+    <div class="impl-bar">
+      <div class="impl-row">
+        <span class="impl-audience">Individual</span>
+        <span class="impl-text">You can meaningfully develop ECE leaders right now — regardless of your title or years of experience. Relational competency is what matters.</span>
+      </div>
+      <div class="impl-row">
+        <span class="impl-audience">Individual</span>
+        <span class="impl-text">Pay attention to identity dynamics in your development relationships. Naming them builds trust; avoiding them constrains it.</span>
+      </div>
+      <div class="impl-row">
+        <span class="impl-audience">Individual</span>
+        <span class="impl-text">Reflect on your own five competencies. The relational cluster — UO, BR, HI — is where deepening your practice will have the greatest impact.</span>
+      </div>
+      <div class="impl-row">
+        <span class="impl-audience sys">Systems</span>
+        <span class="impl-text">Treat leader development as a core sector priority — not a luxury. Build in dedicated time, support structures, and recognition for this work.</span>
+      </div>
+      <div class="impl-row">
+        <span class="impl-audience sys">Systems</span>
+        <span class="impl-text">Embed these five competencies into preparation programs, supervision frameworks, and professional learning for ECE leaders at all levels.</span>
+      </div>
+      <div class="impl-row">
+        <span class="impl-audience sys">Systems</span>
+        <span class="impl-text">Invest in developing Leader-Developers themselves. The people doing this work need their own developmental relationships to sustain and improve it over time.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       PANEL: REFLECT
+  ══════════════════════════ -->
+  <div id="panel-reflect" class="panel">
+    <p class="section-intro">These reflection prompts are drawn directly from the research findings. Use them individually, in teams, or in professional learning settings. There are no right answers — only honest exploration.</p>
+
+    <div class="reflect-intro">
+      <p>Whether you see yourself as a Leader-Developer, a Leader-Learner, or both — these questions are for you. The research shows that development is always mutual: both people grow. Approach these with curiosity rather than judgment.</p>
+    </div>
+
+    <div class="reflect-grid">
+      <div class="reflect-card">
+        <h4>On your identity as a developer</h4>
+        <div class="reflect-q">How has your own identity — race, gender, age, background — shaped the development relationships you've been part of, as a developer or as a learner?</div>
+        <div class="reflect-q">When have you felt most confident naming identity dynamics in a professional relationship? What made that possible?</div>
+      </div>
+      <div class="reflect-card">
+        <h4>On your competencies</h4>
+        <div class="reflect-q">Where do you feel strongest across the five competencies: Guiding, Understanding Others, Building Relationships, Honoring Identities, and Enabling Others?</div>
+        <div class="reflect-q">When you develop others, do you tend to guide (teach, direct, advise) or enable (coach, question, create conditions)? What might shift if you leaned further toward enabling?</div>
+      </div>
+      <div class="reflect-card">
+        <h4>On challenges you face</h4>
+        <div class="reflect-q">Which challenge resonates most with your experience: role ambiguity, emotional strain, communication difference, accountability tension, identity dynamics, or systemic constraints?</div>
+        <div class="reflect-q">What support would help you navigate that challenge more confidently and sustainably?</div>
+      </div>
+      <div class="reflect-card">
+        <h4>On the people you develop</h4>
+        <div class="reflect-q">Who are the rising leaders in your professional life — formal or informal? How intentional are you about those relationships?</div>
+        <div class="reflect-q">What would it mean to treat your development of others as a priority, not a side project?</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.main -->
+
+<div class="footer">
+  EYLDI 2025 Research · Leader Development in Early Childhood Education<br>
+  17 Leader-Developer interviews · 7 U.S. states represented · Qualitative study, March–July 2024<br>
+  All participant quotes lightly edited for clarity and anonymity
+</div>
+
+<script>
+// ─── Competency data ────────────────────────────────────────
+const compData = {
+  go: {
+    cls: 'go', abbr: 'GO', name: 'Guiding Others',
+    tag: 'tag-foundation', tagLabel: 'Universal foundation',
+    def: 'A genuine intent to teach others and help them succeed in current and future roles — taking responsibility for another person\'s professional development, even when doing so falls outside the formal job description.',
+    behaviors: [
+      'Expresses positive belief in the Leader-Learner\'s potential',
+      'Models and demonstrates effective practice',
+      'Provides customized, individualized guidance',
+      'Gives developmental feedback that supports real growth',
+      'Supports career choices, pathways, and navigation'
+    ],
+    quote: '"I pulled her to the side and said: you like to dance on stage. What do you do when you\'re dancing in front of all these people? How do you feel so comfortable? Pretend you are on stage — speak from your heart. It doesn\'t have to be perfect." — Leader-Developer, preparing a colleague for her first parent meeting'
+  },
+  uo: {
+    cls: 'uo', abbr: 'UO', name: 'Understanding Others',
+    tag: 'tag-relational', tagLabel: 'Relational competency',
+    def: 'The extent to which a leader reads, hears, and understands the thoughts, feelings, and meanings of others — whether expressed or not. Moving beyond what people say to grasp what they actually mean.',
+    behaviors: [
+      'Recognizes emotional states accurately',
+      'Understands the gap between what is said and what is felt',
+      'Grasps the deeper meaning behind someone\'s behavior',
+      'Demonstrates in-depth understanding of what drives a person\'s actions'
+    ],
+    quote: '"She never asked for a different timeline — but I could tell when she was stressed and I would offer one anyway." — Leader-Developer, describing how she read unspoken pressure in her colleague'
+  },
+  br: {
+    cls: 'br', abbr: 'BR', name: 'Building Relationships',
+    tag: 'tag-relational', tagLabel: 'Relational competency',
+    def: 'Actions taken to build and nurture authentic relationships and establish genuine trust — treating the Leader-Learner as a whole person, not just a professional to be developed.',
+    behaviors: [
+      'Expresses genuine interest in the whole person, not just their work',
+      'Creates safety for honest and vulnerable conversation',
+      'Maintains investment and care through difficulty and tension',
+      'Demonstrates empathy, including across difference',
+      'Sustains connection over time, including beyond formal roles'
+    ],
+    quote: '"She had to travel in the middle of the pandemic. Both of us are women of color and things did not feel safe. I wanted to create safety between us." — Leader-Developer, describing how she held a relationship through crisis'
+  },
+  hi: {
+    cls: 'hi', abbr: 'HI', name: 'Honoring Identities',
+    tag: 'tag-relational', tagLabel: 'Relational competency',
+    def: 'Recognizing and appreciating similarities and differences in identities — whether racial, gender, age, socioeconomic, or other — and responding in ways that strengthen rather than undermine trust and engagement.',
+    behaviors: [
+      'Names identity dynamics explicitly rather than avoiding them',
+      'Values and explores both shared and different identities',
+      'Adapts approach thoughtfully to honor the Leader-Learner\'s experience',
+      'Creates safety across identity difference',
+      'Connects Leader-Learners to same-identity networks and opportunities when relevant'
+    ],
+    quote: '"As a Black woman leading an organization, I am always going to look for opportunities for other young Black women to be in similar roles as me." — Leader-Developer on intentional, identity-aware sponsorship'
+  },
+  eo: {
+    cls: 'eo', abbr: 'EO', name: 'Enabling Others',
+    tag: 'tag-transformative', tagLabel: 'Most predictive of impact',
+    def: 'Creating the conditions for development to take place through facilitation, reflection, and sponsorship — rather than simply teaching or telling. The Leader-Learner, not the Leader-Developer, owns their own growth.',
+    behaviors: [
+      'Sees and actively names leadership potential in others',
+      'Leads with a coaching mindset: asks before telling',
+      'Creates stretch opportunities and challenges that promote growth',
+      'Uses own social capital to open doors and sponsor Leader-Learners',
+      'Consistently puts the Leader-Learner\'s development ahead of own comfort or interests'
+    ],
+    quote: '"A lot of what I did was decoded things for her that she wasn\'t seeing in the dynamics going on. And sometimes I would role model so she could see what it looked like. But the question was always: what does SHE want?" — Leader-Developer on the shift from guiding to enabling'
+  }
+};
+
+function showComp(key) {
+  const d = compData[key];
+  const panel = document.getElementById('comp-detail');
+  panel.className = 'comp-detail-panel ' + d.cls;
+  panel.innerHTML = `
+    <div class="detail-header">
+      <div class="detail-badge">${d.abbr}</div>
+      <div>
+        <div class="detail-title">${d.name}</div>
+        <div class="detail-def">${d.def}</div>
+      </div>
+    </div>
+    <div class="behaviors-label">In practice, this looks like</div>
+    <div class="detail-behaviors">
+      ${d.behaviors.map((b,i) => `<div class="behavior-item"><div class="behavior-num">${i+1}</div><div>${b}</div></div>`).join('')}
+    </div>
+    <div class="detail-quote">${d.quote}</div>
+    <span class="effectiveness-tag ${d.tag}">${d.tagLabel}</span>
+  `;
+  document.querySelectorAll('.hex-card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.hex-' + key).forEach(c => c.classList.add('active'));
+}
+
+// ─── Section navigation ────────────────────────────────────
+function showSection(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+
+  document.getElementById('panel-' + id).classList.add('active');
+
+  const sections = ['competencies','identity','challenges','strengthens','hope','reflect'];
+  const idx = sections.indexOf(id);
+  if (idx >= 0) {
+    document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+    document.querySelectorAll('.nav-link')[idx].classList.add('active');
+  }
+
+  // scroll to top of content
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── Challenge cards ───────────────────────────────────────
+function toggleChallenge(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.challenge-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+
+// ─── Improve items ─────────────────────────────────────────
+function toggleImprove(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.improve-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+</script>
+</body>
+</html>
